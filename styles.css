@@ -1,0 +1,253 @@
+:root{
+  --bg:#0a0e15;--bg2:#0f1520;--card:#131b28;--card2:#182233;--line:#223047;
+  --text:#e8eef7;--muted:#8a98ad;--dim:#5b6a80;
+  --accent:#39ff88;--accent-2:#2fd3ff;--warn:#ffb547;--hot:#ff5c8a;--violet:#a78bfa;
+  --radius:18px;--glow:0 0 0 1px rgba(57,255,136,.25),0 8px 30px -8px rgba(57,255,136,.35);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05070b;color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{min-height:100%;display:flex;justify-content:center;background:
+  radial-gradient(900px 500px at 15% -10%,rgba(57,255,136,.10),transparent 60%),
+  radial-gradient(800px 500px at 110% 10%,rgba(47,211,255,.10),transparent 60%),#05070b}
+.app{position:relative;width:100%;max-width:440px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:520px){.app{margin:24px 0;min-height:calc(100vh - 48px);max-height:920px;border-radius:36px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 8px #0d121b}}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.brand b{color:var(--accent)}
+.logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(57,255,136,.12);color:var(--accent)}
+.logo svg{width:20px;height:20px}
+.lvl-chip{font:600 12px var(--mono);padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(57,255,136,.18),rgba(47,211,255,.18));border:1px solid rgba(57,255,136,.35);color:var(--accent)}
+.demo-banner{margin:0 16px 6px;padding:8px 12px;border-radius:12px;background:rgba(255,181,71,.10);border:1px dashed rgba(255,181,71,.45);color:#ffd59a;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo-banner.hidden{display:none}
+.demo-banner button{font-weight:600;font-size:12px;padding:5px 10px;border-radius:8px;background:rgba(255,181,71,.18);color:#ffd59a}
+.view{flex:1;overflow-y:auto;padding:6px 16px 110px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view>*{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:24px;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+.section-h a,.link{color:var(--accent-2);font-size:13px;font-weight:600;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mono{font-family:var(--mono)}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#132235 0%,#101a29 55%,#0f1a22 100%);border:1px solid #23405a;border-radius:24px;padding:18px}
+.hero:after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(57,255,136,.25),transparent 70%)}
+.hero-top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.ring{position:relative;flex:none}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .big{font:700 22px var(--mono);line-height:1}
+.ring .small{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.xpbar{height:8px;border-radius:99px;background:#0b1320;overflow:hidden;margin-top:8px;border:1px solid #1d2b40}
+.xpbar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 12px rgba(57,255,136,.6);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat .v{font:700 22px var(--mono)}
+.stat .l{font-size:12px;color:var(--muted)}
+.streak .v{color:var(--warn)}
+.week{display:flex;justify-content:space-between;margin-top:12px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
+.day i{width:30px;height:30px;border-radius:10px;background:#0d1522;border:1px solid #1d2b40;display:grid;place-items:center;font-style:normal;font-size:14px}
+.day.on i{background:rgba(255,181,71,.15);border-color:rgba(255,181,71,.5)}
+.day.today span{color:var(--text);font-weight:700}
+.next{display:flex;gap:12px;align-items:center}
+.next .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:14px;font-weight:650;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#04120a;box-shadow:var(--glow)}
+.btn-ghost{background:var(--card2);border:1px solid var(--line)}
+.btn-danger{background:rgba(255,92,138,.14);color:var(--hot);border:1px solid rgba(255,92,138,.35)}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.w100{width:100%}
+.feed{display:flex;flex-direction:column;gap:8px}
+.feed-item{display:flex;gap:10px;align-items:center;padding:10px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;font-size:13px}
+.feed-item .xp{margin-left:auto;font:600 12px var(--mono);color:var(--accent)}
+.pill{font:600 11px var(--mono);padding:3px 8px;border-radius:99px;background:#0c1420;border:1px solid var(--line);color:var(--muted)}
+/* Roadmap */
+.tracks{display:flex;flex-direction:column;gap:12px}
+.track{padding:0;overflow:hidden}
+.track-h{display:flex;align-items:center;gap:14px;padding:14px 16px;width:100%;text-align:left}
+.track-h .meta{flex:1;min-width:0}
+.track-h .chev{transition:transform .25s;color:var(--dim)}
+.track.open .chev{transform:rotate(180deg)}
+.labs{display:none;padding:0 12px 12px;flex-direction:column;gap:6px}
+.track.open .labs{display:flex}
+.lab{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;background:var(--bg2);border:1px solid var(--line);text-align:left;width:100%;transition:border-color .2s,background .2s}
+.lab:hover{border-color:#2c3e5c}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid #34465f;display:grid;place-items:center;flex:none;transition:all .2s}
+.check svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:all .2s;stroke:#04120a;stroke-width:3.5;fill:none}
+.lab.done .check{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px rgba(57,255,136,.5)}
+.lab.done .check svg{opacity:1;transform:none}
+.lab.done .lt{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(138,152,173,.5)}
+.lab .lt{font-size:14px;font-weight:550}
+.lab .ls{font-size:11.5px;color:var(--dim)}
+.lab .lx{margin-left:auto;font:600 12px var(--mono);color:var(--accent-2);white-space:nowrap}
+.filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filter button{padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.filter button.on{background:rgba(57,255,136,.12);color:var(--accent);border-color:rgba(57,255,136,.4)}
+.legal{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);padding:12px 14px;border-radius:14px;background:rgba(47,211,255,.06);border:1px solid rgba(47,211,255,.2);margin-top:14px}
+/* Timer */
+.timer-wrap{display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
+.timer-ring{position:relative;width:240px;height:240px}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.clock{font:700 46px var(--mono);letter-spacing:-.03em}
+.timer-ring.running .clock{color:var(--accent);text-shadow:0 0 22px rgba(57,255,136,.45)}
+.state{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.state.live{color:var(--accent)}
+.state.live:before{content:"● ";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.controls{display:flex;gap:10px;margin:18px 0 6px;width:100%}
+.controls .btn{flex:1}
+.goal-row{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.goal-row button{font:600 12px var(--mono);padding:6px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.goal-row button.on{color:var(--accent-2);border-color:rgba(47,211,255,.5);background:rgba(47,211,255,.08)}
+label.fl{display:block;font-size:12px;color:var(--muted);margin:14px 2px 6px;font-weight:600}
+select,textarea,input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px;font:inherit;font-size:14px}
+textarea{min-height:96px;resize:vertical;font-family:var(--mono);font-size:13px;line-height:1.5}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a98ad' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.session{padding:12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.session .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.session .note{margin-top:6px;font:12.5px/1.5 var(--mono);color:var(--muted);white-space:pre-wrap;word-break:break-word}
+/* Skills */
+.radar-card{display:flex;flex-direction:column;align-items:center}
+.radar{width:100%;max-width:330px}
+.radar text{fill:var(--muted);font-size:11px;font-weight:600}
+.skill-list{display:flex;flex-direction:column;gap:12px;margin-top:6px;width:100%}
+.skill-row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.skill-row .bar{height:7px;border-radius:9px;background:#0b1320;overflow:hidden}
+.skill-row .bar i{display:block;height:100%;border-radius:9px;transition:width .6s}
+.tip{font-size:12.5px;color:var(--muted)}
+/* Badges */
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .15s}
+.badge:active{transform:scale(.97)}
+.badge .em{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#0d1522;border:1px solid var(--line);filter:grayscale(1);opacity:.45}
+.badge.got .em{filter:none;opacity:1;background:radial-gradient(circle at 30% 30%,rgba(57,255,136,.25),rgba(47,211,255,.12));border-color:rgba(57,255,136,.5);box-shadow:0 0 18px rgba(57,255,136,.25)}
+.badge .bn{font-size:12px;font-weight:650;line-height:1.2}
+.badge .bd{font-size:10.5px;color:var(--dim);line-height:1.3}
+.badge:not(.got) .bn{color:var(--muted)}
+.prog{font:600 10px var(--mono);color:var(--accent-2)}
+/* Tabbar */
+.tabbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-around;align-items:center;padding:8px 6px;background:rgba(16,23,35,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;z-index:5}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;font-weight:600;color:var(--dim);border-radius:14px;transition:color .2s}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.active{color:var(--accent)}
+.tabbar button.active svg{filter:drop-shadow(0 0 6px rgba(57,255,136,.6))}
+.tabbar .tab-cta svg{background:var(--accent);color:#04120a;stroke:#04120a;width:40px;height:40px;padding:9px;border-radius:14px;margin-top:-18px;box-shadow:var(--glow)}
+.tabbar .tab-cta.live svg{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(57,255,136,.15),0 8px 30px -8px rgba(57,255,136,.6)}}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#16233a;border:1px solid rgba(57,255,136,.4);color:var(--text);padding:10px 16px;border-radius:14px;font-size:13.5px;font-weight:600;white-space:nowrap;transition:all .3s;z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:absolute;width:8px;height:8px;border-radius:2px;z-index:20;pointer-events:none;animation:fall 1.1s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:18px}
+.footer-note{text-align:center;color:var(--dim);font-size:11px;margin-top:22px}
+
+/* ---------- assistant ---------- */
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 48px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #0d131c;
+  --ns-fg: #e6edf3;
+  --ns-primary: #0f7a45;
+  --ns-accent: #0f7a45;
+  --ns-border: #2a3a4d;
+  --ns-panelbg: #111923;
+  --ns-msgbg: #1a2533;
+  --ns-muted: #93a4b8;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+/* LabPass layout for the assistant section */
+.assistant{max-width:980px;margin:32px auto 48px;padding:24px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);color:var(--text)}
+.assistant h2{font-size:20px;margin-bottom:6px}
+.assistant p{color:var(--muted);margin-bottom:6px}
+.assistant-note{font-size:13px}
+@media (max-width:760px){.assistant-panels{grid-template-columns:minmax(0,1fr)}.assistant{margin:16px 8px 32px;padding:16px}}

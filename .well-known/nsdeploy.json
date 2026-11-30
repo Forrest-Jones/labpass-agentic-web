@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "labpass_coach",
+      "front_man": "labpass_coach",
+      "aliases": [
+        "labpass_coach",
+        "labpass"
+      ],
+      "url": "labpass_coach"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
